@@ -9,21 +9,33 @@ export default function App() {
 function NewGameMenu() {
   return (
     <div className="container--new-game-menu">
-      <Logo />
+      <Logo className="logo" />
 
       <div className="container--pick-player-mark">
         <Paragraph content="PICK PLAYER 1’S MARK" />
 
         <div className="container--mark-btns">
-          <Button content={<IconX />} />
-          <Button content={<IconO />} />
+          <Button
+            className="btn--x"
+            content={<IconX className="icon--x-new-game" />}
+          />
+          <Button
+            className="btn--o btn--active"
+            content={<IconO className="icon--o-new-game icon--active" />}
+          />
         </div>
 
         <Paragraph content="REMEMBER : X GOES FIRST" />
       </div>
 
-      <Button content="NEW GAME (VS CPU)" />
-      <Button content="NEW GAME  (VS PLAYER)" />
+      <Button
+        className="btn--new-game btn--new-game-cpu"
+        content="NEW GAME (VS CPU)"
+      />
+      <Button
+        className="btn--new-game btn--new-game-player"
+        content="NEW GAME  (VS PLAYER)"
+      />
     </div>
   );
 }
@@ -32,6 +44,6 @@ function Paragraph({ content }) {
   return <p>{content}</p>;
 }
 
-function Button({ content }) {
-  return <button className="btn--gen">{content}</button>;
+function Button({ content, className }) {
+  return <button className={`btn--gen ${className}`}>{content}</button>;
 }

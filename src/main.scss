@@ -27,14 +27,119 @@
 /////   colors    /////
 
 $color--dark-blue-gray: #1a2a33;
+$color--dark-slate-blue: #1f3641;
 $color--light-blue-gray: #a8bfc9;
+$color--golden-yellow: #f2b137;
+$color--turquoise: #31c3bd;
+
+//// general styles ////
+
+.btn--gen {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 ////////////////////////////////
 
 body {
   background-color: $color--dark-blue-gray;
   color: $color--light-blue-gray;
-  font-family: "outfit", sans-serif !important;
-  font-weight: 500 !important;
-  letter-spacing: 1px !important;
+  font-family: "outfit", sans-serif;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 0px 24px;
+  box-sizing: border-box;
+
+  .container--new-game-menu {
+    text-align: center;
+    margin-top: 120px;
+
+    .logo {
+      margin-bottom: 32px;
+    }
+
+    .container--pick-player-mark {
+      background-color: $color--dark-slate-blue;
+      padding: 28px 24px;
+      box-sizing: border-box;
+      border-radius: 16px;
+      border-bottom: 5px solid #111f25;
+      margin-bottom: 32px;
+
+      p:first-child {
+        margin-bottom: 28px;
+      }
+
+      .container--mark-btns {
+        background-color: $color--dark-blue-gray;
+        padding: 8px;
+        box-sizing: border-box;
+        border-radius: inherit;
+        @include flex-row();
+
+        button {
+          width: 100%;
+          border-radius: inherit;
+          .icon--x-new-game,
+          .icon--o-new-game {
+            scale: 0.5;
+            path {
+              fill: $color--light-blue-gray;
+            }
+          }
+        }
+
+        .btn--active {
+          background-color: $color--light-blue-gray;
+        }
+
+        .icon--active {
+          path {
+            fill: $color--dark-blue-gray !important;
+          }
+        }
+      }
+
+      p:last-child {
+        margin-top: 20px;
+      }
+    }
+
+    .btn--new-game {
+      background-color: #a8bfc9;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      height: 56px;
+      border-radius: 16px;
+      color: $color--dark-blue-gray;
+      box-sizing: border-box;
+    }
+
+    .btn--new-game-cpu {
+      background-color: $color--golden-yellow;
+      border-bottom: 5px solid #bd841a;
+      margin-bottom: 16px;
+    }
+
+    .btn--new-game-player {
+      background-color: $color--turquoise;
+      border-bottom: 5px solid #137e7a;
+    }
+  }
 }
