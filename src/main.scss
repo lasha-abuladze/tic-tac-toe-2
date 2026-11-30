@@ -23,3 +23,18 @@
   src: url(./assets/fonts/Outfit-Bold.ttf) format("truetype");
   font-weight: 700;
 }
+
+/////   colors    /////
+
+$color--dark-blue-gray: #1a2a33;
+$color--light-blue-gray: #a8bfc9;
+
+////////////////////////////////
+
+body {
+  background-color: $color--dark-blue-gray;
+  color: $color--light-blue-gray;
+  font-family: "outfit", sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 1px !important;
+}
