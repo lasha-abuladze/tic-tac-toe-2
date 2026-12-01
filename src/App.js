@@ -82,6 +82,7 @@ function Game() {
   return (
     <div className="container--game">
       <Nav />
+      <GameBoard />
     </div>
   );
 }
@@ -93,6 +94,25 @@ function Nav() {
       <Paragraph className={`paragraph`} content={`X turn`} />
       <Button className="btn--restar-game" content={<IconRestart />} />
     </nav>
+  );
+}
+
+function GameBoard() {
+  const marksArray = Array(9).fill(null);
+  console.log(marksArray);
+
+  return (
+    <div className="game-board">
+      {marksArray.map((el, i) => (
+        <Button content="i" className={`mark-cell`} key={i} />
+      ))}
+
+      {Array(3)
+        .fill(null)
+        .map((el, i) => (
+          <Button className="game-history--cell" key={i} />
+        ))}
+    </div>
   );
 }
 
