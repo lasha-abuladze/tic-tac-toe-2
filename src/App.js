@@ -1,6 +1,7 @@
 import { ReactComponent as Logo } from "./assets/logo.svg";
 import { ReactComponent as IconX } from "./assets/icon-x.svg";
 import { ReactComponent as IconO } from "./assets/icon-o.svg";
+import { ReactComponent as IconRestart } from "./assets/icon-restart.svg";
 import { useState } from "react";
 
 export default function App() {
@@ -11,11 +12,17 @@ export default function App() {
   }
 
   return (
-    <>{page === `newGameMenu` && <NewGameMenu onClick={ChooseOpponent} />}</>
+    <>
+      {page === `newGameMenu` ? (
+        <NewGameMenu onClick={ChooseOpponent} />
+      ) : (
+        <Game />
+      )}
+    </>
   );
 }
 
-function NewGameMenu({ onClick, setPage }) {
+function NewGameMenu({ onClick }) {
   const [chosenMark, setChosenMark] = useState(`o`);
 
   function chooseMark(mark) {
@@ -71,8 +78,26 @@ function NewGameMenu({ onClick, setPage }) {
   );
 }
 
-function Paragraph({ content }) {
-  return <p>{content}</p>;
+function Game() {
+  return (
+    <div className="container--game">
+      <Nav />
+    </div>
+  );
+}
+
+function Nav() {
+  return (
+    <nav className="navigation">
+      <Logo className="logo" />
+      <Paragraph className={`paragraph`} content={`X turn`} />
+      <Button className="btn--restar-game" content={<IconRestart />} />
+    </nav>
+  );
+}
+
+function Paragraph({ content, className }) {
+  return <p className={className}>{content}</p>;
 }
 
 function Button({ content, className, onClick }) {
