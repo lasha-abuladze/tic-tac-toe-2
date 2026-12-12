@@ -5,33 +5,28 @@ import { ReactComponent as IconRestart } from "./assets/icon-restart.svg";
 import { useState } from "react";
 
 export default function App() {
-  const [page, setPage] = useState(`newGameMenu`);
-
-  function ChooseOpponent(opponent) {
-    setPage(opponent);
-  }
+  const [page, setPage] = useState(``); // The empty state is temporary and will be replaced later to prevent losing the current page on refresh.
+  const [chosenMark, setChosenMark] = useState(`x`); // state must be O by defalt..
 
   return (
     <>
       {page === `newGameMenu` ? (
-        <NewGameMenu onClick={ChooseOpponent} />
+        <NewGameMenu
+          onClick={setPage}
+          handleChoosingMark={setChosenMark}
+          chosenMark={chosenMark}
+        />
       ) : (
-        <Game />
+        <Game chosenMark={chosenMark} setChosenMark={setChosenMark} />
       )}
     </>
   );
 }
 
-function NewGameMenu({ onClick }) {
-  const [chosenMark, setChosenMark] = useState(`o`);
-
+function NewGameMenu({ onClick, handleChoosingMark, chosenMark }) {
   function chooseMark(mark) {
-    setChosenMark(mark);
+    handleChoosingMark(mark);
   }
-
-  // function chooseMarkO() {
-  //   setChosenMark(`o`);
-  // }
 
   return (
     <div className="container--new-game-menu">
@@ -78,11 +73,11 @@ function NewGameMenu({ onClick }) {
   );
 }
 
-function Game() {
+function Game({ chosenMark, setChosenMark }) {
   return (
     <div className="container--game">
       <Nav />
-      <GameBoard />
+      <GameBoard chosenMark={chosenMark} setChosenMark={setChosenMark} />
     </div>
   );
 }
@@ -97,14 +92,45 @@ function Nav() {
   );
 }
 
-function GameBoard() {
-  const marksArray = Array(9).fill(null);
-  console.log(marksArray);
+function GameBoard({ chosenMark, setChosenMark }) {
+  const [marksArray, setMarksArrat] = useState(Array(9).fill(``));
+
+  function setChosenMarkX() {
+    setChosenMark(`x`);
+  }
+
+  function setChosenMarkO() {
+    setChosenMark(`o`);
+  }
+
+  function clickOnCell(k) {
+    console.log(k);
+
+    const arr = [...marksArray];
+
+    arr[k] = chosenMark === `x` ? <IconX /> : <IconO />;
+
+    if (chosenMark === `x`) {
+      setChosenMarkO();
+    }
+
+    if (chosenMark === `o`) {
+      setChosenMarkX();
+    }
+
+    setMarksArrat(arr);
+    console.log(marksArray, arr);
+  }
 
   return (
     <div className="game-board">
       {marksArray.map((el, i) => (
-        <Button content="i" className={`mark-cell`} key={i} />
+        <Button
+          onClick={() => clickOnCell(i)}
+          content={el}
+          className={`mark-cell`}
+          key={i}
+        />
       ))}
 
       {Array(3)
