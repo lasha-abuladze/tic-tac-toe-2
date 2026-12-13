@@ -2,7 +2,7 @@ import { ReactComponent as Logo } from "./assets/logo.svg";
 import { ReactComponent as IconX } from "./assets/icon-x.svg";
 import { ReactComponent as IconO } from "./assets/icon-o.svg";
 import { ReactComponent as IconRestart } from "./assets/icon-restart.svg";
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 
 export default function App() {
   const [page, setPage] = useState(``); // The empty state is temporary and will be replaced later to prevent losing the current page on refresh.
@@ -76,21 +76,24 @@ function NewGameMenu({ onClick, handleChoosingMark, chosenMark }) {
 function Game({ chosenMark, setChosenMark }) {
   return (
     <div className="container--game">
-      <Nav />
+      <Nav chosenMark={chosenMark} />
       <GameBoard chosenMark={chosenMark} setChosenMark={setChosenMark} />
     </div>
   );
 }
 
-function Nav() {
+function Nav({ chosenMark }) {
   return (
     <nav className="navigation">
       <Logo className="logo" />
-      <Paragraph className={`paragraph`} content={`X turn`} />
+      <Paragraph className={`paragraph`} content={`${chosenMark} turn`} />
       <Button className="btn--restar-game" content={<IconRestart />} />
     </nav>
   );
 }
+
+const justNumbers = [0, 1, 2, 3, 4, 5, 6, 7, 8]; ///  temporary name
+let randomNumber;
 
 function GameBoard({ chosenMark, setChosenMark }) {
   const [marksArray, setMarksArrat] = useState(Array(9).fill(``));
@@ -103,24 +106,36 @@ function GameBoard({ chosenMark, setChosenMark }) {
     setChosenMark(`o`);
   }
 
-  function clickOnCell(k) {
-    console.log(k);
-
+  function cpuTurn() {
     const arr = [...marksArray];
 
-    arr[k] = chosenMark === `x` ? <IconX /> : <IconO />;
+    randomNumber = Math.floor(Math.random() * justNumbers.length);
 
-    if (chosenMark === `x`) {
-      setChosenMarkO();
-    }
+    arr[justNumbers[randomNumber]] = <IconO />;
 
-    if (chosenMark === `o`) {
-      setChosenMarkX();
-    }
+    justNumbers.splice(randomNumber, 1);
+
+    setChosenMarkX();
 
     setMarksArrat(arr);
-    console.log(marksArray, arr);
   }
+
+  function clickOnCell(i) {
+    const arr = [...marksArray];
+
+    arr[i] = <IconX />;
+
+    randomNumber = i;
+    justNumbers.splice(justNumbers.indexOf(i), 1);
+
+    setChosenMarkO();
+
+    setMarksArrat(arr);
+  }
+
+  useEffect(() => {
+    if (chosenMark === `o`) cpuTurn();
+  }, [chosenMark]);
 
   return (
     <div className="game-board">
