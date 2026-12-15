@@ -96,7 +96,8 @@ const justNumbers = [0, 1, 2, 3, 4, 5, 6, 7, 8]; ///  temporary name
 let randomNumber;
 
 function GameBoard({ chosenMark, setChosenMark }) {
-  const [marksArray, setMarksArrat] = useState(Array(9).fill(``));
+  const [marksArray, setMarksArrat] = useState(Array(9).fill(null));
+  const [gameOver, setGameOver] = useState(false);
 
   function setChosenMarkX() {
     setChosenMark(`x`);
@@ -113,6 +114,11 @@ function GameBoard({ chosenMark, setChosenMark }) {
 
     arr[justNumbers[randomNumber]] = <IconO />;
 
+    const BtnsArray = Array.from(document.querySelectorAll(`.mark-cell`));
+
+    if (BtnsArray[justNumbers[randomNumber]])
+      BtnsArray[justNumbers[randomNumber]].disabled = true;
+
     justNumbers.splice(randomNumber, 1);
 
     setChosenMarkX();
@@ -120,7 +126,8 @@ function GameBoard({ chosenMark, setChosenMark }) {
     setMarksArrat(arr);
   }
 
-  function clickOnCell(i) {
+  function clickOnCell(i, e) {
+    e.currentTarget.disabled = true;
     const arr = [...marksArray];
 
     arr[i] = <IconX />;
@@ -137,11 +144,16 @@ function GameBoard({ chosenMark, setChosenMark }) {
     if (chosenMark === `o`) cpuTurn();
   }, [chosenMark]);
 
+  useEffect(() => {
+    if (marksArray.every((el) => el)) setGameOver(true);
+    if (gameOver === true) console.log(`Tamashi dasrulda`);
+  }, [marksArray]);
+
   return (
     <div className="game-board">
       {marksArray.map((el, i) => (
         <Button
-          onClick={() => clickOnCell(i)}
+          onClick={(e) => clickOnCell(i, e)}
           content={el}
           className={`mark-cell`}
           key={i}
